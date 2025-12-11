@@ -1,0 +1,22 @@
+services:
+  phone_redis:
+    image: redis
+    container_name: phone_redis
+    hostname: phone_redis
+    command: [ '--save ""','--appendonly no' ]
+    restart: unless-stopped
+    ports:
+      - ":6379"
+
+  phone_api:
+    container_name: phone_api
+    hostname: phone_api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: "uvicorn main:app --host 0.0.0.0"
+    restart: unless-stopped
+    ports:
+      - "8800:8000"

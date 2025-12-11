@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "PhoneApi"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.124.0"
+pydantic = "^2.12.5"
+pydantic-extra-types = "^2.10.6"
+phonenumbers = "^9.0.20"
+redis = "^7.1.0"
+uvicorn = "^0.38.0"
+itsdangerous = "^2.2.0"
+orjson = "^3.11.5"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
